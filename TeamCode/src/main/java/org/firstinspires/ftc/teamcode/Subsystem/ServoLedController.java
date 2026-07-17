@@ -19,6 +19,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
  * 1：直接将舵机5V和GND连接LED正负极，此时只需要调用turnOn和turnOff方法，不需要update。只能控制LED开和关，不能调亮度。
  * 2：5V供电口和GND依旧连接LED正负极，但回路中串联一个三极管/mos管。以三极管为例，舵机的信号端口（白线）连接三极管控制引脚，从而通过PWM信号调节亮度，发挥全部功能。
  */
+//状态优先
 @Config
 public class ServoLedController {
 
@@ -295,10 +296,10 @@ public class ServoLedController {
         double targetSetPoint = clamp(brightness, 0.0, 1.0);
         //只在设定值有变化的情况下向舵机发送命令，节约资源（未经测试）
         //TODO 测试
-//        if(targetSetPoint != currentSetPoint){
+        if(targetSetPoint != currentSetPoint){
             ledServo.setPosition(targetSetPoint);
             currentSetPoint = targetSetPoint;
-//        }
+        }
     }
 
     // ==================== 遥测 ====================

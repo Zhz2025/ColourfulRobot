@@ -2,15 +2,19 @@ package org.firstinspires.ftc.teamcode.OpMode;
 
 
 import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Subsystem.ServoLedController;
 
+@Config
 @TeleOp(name = "LED Show", group = "Test")
 public class Show extends LinearOpMode {
+    public static int sleepSeconds = 10;
 //    private BlinkinLedController ledBelt;
+    long time = System.currentTimeMillis();
 
     private ServoLedController led;
     private ServoLedController led2;
@@ -26,6 +30,7 @@ public class Show extends LinearOpMode {
 //        ledBelt = new BlinkinLedController(hardwareMap);
 //        ledBelt.turnOff();
 
+        telemetry.addData("FPS", 1 / (System.currentTimeMillis() - time) * 1000);
         telemetry.addLine("=== LED Show 手柄控制 ===");
         telemetry.addLine("A: 开关  |  B: 25%  |  X: 50%  |  Y: 100%");
         telemetry.addLine("DPAD上: 亮度+  |  DPAD下: 亮度-");
@@ -33,15 +38,19 @@ public class Show extends LinearOpMode {
         telemetry.addLine("LB: 快闪  |  RB: 常亮  |  LT: 渐灭  |  RT: 渐亮");
         telemetry.addLine("左摇杆Y: 手动调亮度");
         telemetry.update();
-
+        sleep(10);
+        time = System.currentTimeMillis();
         waitForStart();
 
         while (opModeIsActive()) {
+            telemetry.addData("FPS", 1 / (System.currentTimeMillis() - time) * 1000);
+            time = System.currentTimeMillis();
             handleInput();
             led.update();
             led2.update();
             addTelemetry();
             //setledBelt();
+            sleep(sleepSeconds);
         }
     }
 
